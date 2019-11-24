@@ -356,250 +356,124 @@ for (int itVar : array)
     itVar = itVar++;
 }
 # 6 Методы ArrayList.
-### Благодаря этому механизму в ArrayList’e (в отличие от массива) реализован метод для добавления нового элемента. Это метод add()
+## Метод add()
+Метод add() самый популярный и не требует особых объяснений. Только не забывайте, что существует перегруженная версия метода, позволяющая вставлять элемент в нужную позицию.
 
-public static void main(String[] args) {
 
-   ArrayList cats = new ArrayList();
-   cats.add(new Cat("Бегемот"));
+cats.add(2, new Cat("Рыжик"));
+Следует быть осторожным, чтобы ненароком не вставить в несуществующую позицию. По возможности, избегайте операций вставки в середину коллекции. Ведь системе приходится заново пересчитывать индексы элементов.
+
+## Методы ensureCapacity() и trimToSize()
+Если заранее известно, сколько элементов следует хранить, то перед заполнением массива вызовите метод ensureCapacity():
+
+
+mCatNames.ensureCapacity(100);
+Первоначальную ёмкость можно задать и в конструкторе в качестве параметра.
+
+
+ArrayList<String> mCatNames = new ArrayList<>(100);
+Если вы уверены, что списочный массив будет иметь постоянный размер, то можете использовать метод trimToSize(). Это может способствовать рациональному использованию памяти.
+
+## Метод indexOf()
+Предположим, мы внимательно следим за Рыжиком. Когда он был последним, то его легко было вычислить. Зная размер массива, мы вычитали единицу и получали к нему доступ. Но потом мы стали добавлять в массив других котов и уже не сможем понять, где теперь наш Рыжик. Но выход всегда есть. Существует метод indexOf(), который ищет подходящий элемент и выводит его индекс.
+
+
+int index = mCatNames.indexOf("Рыжик");
+
+// выводим имя кота и его номер в массиве
+mInfoTextView.setText("Рыжик числится под номером " + index);
+Не забываем, что отсчёт массива идёт с 0, если индекс равен 2, значит он является третим в массиве.
+
+Просмотр всех элементов через цикл
+Чтобы вывести всех усатых-полосатых на чистую воду, используем цикл for:
+
+
+String catName = "";
+for (int i = 0; i < mCatNames.size(); i++) {
+    catName = catName + mCatNames.get(i) + " ";
 }
 
-Новый элемент добавляется в конец списка. Теперь риска переполнения нет, поэтому такой механизм полностью безопасен.
+mInfoTextView.setText("Все коты: " + catName);
+Или укороченная запись:
 
-### Кстати, ArrayList умеет не только искать объект по индексу, но и наоборот — может найти индекс объекта в ArrayList’e по ссылке на объект!
 
-Для этого в нем реализован метод indexOf():
-
-Мы передаем в него ссылку на нужный объект, и indexOf() возвращает нам его индекс:
-
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   cats.add(thomas);
-   cats.add(behemoth);
-   cats.add(philipp);
-   cats.add(pushok);
-
-   int thomasIndex = cats.indexOf(thomas);
-   System.out.println(thomasIndex);
+String catName = "";
+for (String name : mCatNames) {
+    catName = catName + name + " ";
 }
 
-Вывод:
+mInfoTextView.setText("Все коты: " + catName);
+Метод contains()
+Чтобы узнать, есть в массиве какой-либо элемент, можно воспользоваться методом contains(), который вернёт true или false:
 
-0
 
-Все верно, объект thomas действительно хранится в ячейке 0.
+mInfoTextView.setText(mCatNames.contains("Бобик") + "");
+Понятно, что в нашем массиве никаких бобиков и барбосов быть не может, поэтому появится надпись false.
 
-### У массивов есть не только недостатки, но и несомненные преимущества. Одно из них — поиск элемента по индексу. Поскольку мы указываем на индекс, то есть на конкретный адрес в памяти, такой поиск в массиве осуществляется очень быстро. ArrayList тоже так умеет! Для этого в нем реализован метод get():
+## Метод remove() - удаление элемента
+Для удаления элемента из массива используется метод remove(). Можно удалять по индексу или по объекту:
 
-public static void main(String[] args) {
 
-   ArrayList<Cat> cats = new ArrayList<>();
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
+mCatNames.remove(0); // удаляем по индексу
+mCatNames.remove("Васька"); // удаляем по объекту
+Элементы, следующие после удалённого элемента, сдвигаются влево, а размер списочного массива уменьшается на единицу.
 
-   cats.add(thomas);
-   cats.add(behemoth);
-   cats.add(philipp);
-   cats.add(pushok);
+### Метод removeAll() удаляет сразу все элементы. Но лучше использовать метод clear().
 
-   Cat secondCat = cats.get(1);
+### Метод removeIf() - удаление элемента по предикату 
+Раньше, если нужно было удалить элемент из списка по условию, приходилось проходить в цикле по всем элементам и сравнивать их с условием. В Java 8 появился новый метод removeIf(), позволяющий упростить код. Метод использует предикат - вы указываете условие, если оно выполняется, то происходит удаление элемента из списка.
 
-   System.out.println(secondCat);
-}
 
-Вывод:
+ArrayList<Integer> numList = new ArrayList<>();
 
-Cat{name='Бегемот'}
+numList.add(51);
+numList.add(14);
+numList.add(11);
+numList.add(12);
+numList.add(31);
+numList.add(21);
 
-### Кроме того, можно легко узнать, содержит ли ArrayList какой-то конкретный объект, или нет. Это делается с помощью метода contains():
+System.out.println("Оригинал: " + numList.toString());
+// удаляем элементы, которые больше 10 и меньше 20
+numList.removeIf(i -> (i > 10 && i < 20));
 
-public static void main(String[] args) {
+System.out.println("Новый список: " + numList.toString());
 
-   ArrayList<Cat> cats = new ArrayList<>();
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
+// Оригинал: [51, 14, 11, 12, 31, 21]
+// Новый список: [51, 31, 21]
+## Метод set() - замена элемента
+Чтобы заменить элемент в массиве, нужно использовать метод set() с указанием индекса и новым значением. Предположим, вы обнаружили, что у вас не кот Мурзик, а кошка Мурка. Нет проблем.
 
-   cats.add(thomas);
-   cats.add(behemoth);
-   cats.add(philipp);
-   cats.add(pushok);
 
-   cats.remove(pushok);
-   System.out.println(cats.contains(pushok));
-}
+mCatNames.add("Васька");
+mCatNames.add("Мурзик");
+mCatNames.add("Рыжик");
 
-Метод проверяет содержится ли элемент во внутреннем массиве ArrayList’a, и возвращает результат в виде boolean — true или false.
+mCatNames.set(1, "Мурка");
 
-Вывод:
+mInfoTextView.setText(mCatNames.get(1) + "");
+Метод clear() - очистка массива
+Для очистки массива используется метод clear():
 
-false
 
-И еще важное по поводу вставки.
+mCatNames.clear();
+Метод работает гораздо быстрее похожего метода removeAll().
 
-### ArrayList позволяет вставлять данные не только в конец массива, но и в любую ячейку по индексу.
+## Метод toArray() - конвертируем в обычный массив
+Также можно сконвертировать из нашего списка в обычный массив и выполнить другие операции. Читайте документацию.
 
-### Для этого у него есть два метода:
-## add(int index, Cat element)
-## set(int index, Cat element)
-В оба ты передаешь индекс ячейки, в которую нужно сделать вставку, и ссылку на сам объект.
 
-Разница в том, что вставка через set() затирает старое значение, хранящееся в ячейке.
+ArrayList<String> days = new ArrayList<>();
 
-А вставка через add() сначала сдвигает все элементы начиная с [index] к концу массива, а в образовавшуюся пустую ячейку добавляет нужный тебе объект.
+days.add("Monday");
+days.add("Tuesday");
+days.add("Wednesday");
+days.add("Thursday");
+days.add("Friday");
+days.add("Saturday");
+days.add("Sunday");
 
-пример:
+String[] daysArray = days.toArray(new String[days.size()]);
 
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   cats.add(thomas);
-   cats.add(behemoth);
-
-   System.out.println(cats.toString());
-
-   cats.set(0, philipp);//Сейчас у нас список из 2 котов. Добавляем 3-го через set:
-
-   System.out.println(cats.toString());
-}
-
-Вывод:
-
-[[Cat{name='Томас'}, Cat{name='Бегемот'}]
-[Cat{name='Филипп Маркович'}, Cat{name='Бегемот'}]
-
-У нас был список из 2 котов, мы вставили еще одного через метод set() в ячейку 0. В итоге старое значение, хранящееся в этой ячейке, было заменено на новое.
-
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   cats.add(thomas);
-   cats.add(behemoth);
-
-   System.out.println(cats.toString());
-
-   cats.add(0, philipp);//Сейчас у нас список из 2 котов. Добавляем 3-го через add
-
-   System.out.println(cats.toString());
-}
-
-### А вот add() сработал иначе. Он сдвинул все элементы вправо и после этого записал новое значение в ячейку 0.
-
-Вывод:
-
-[Cat{name='Томас'}, Cat{name='Бегемот'}]
-[Cat{name='Филипп Маркович'}, Cat{name='Томас'}, Cat{name='Бегемот'}]
-
-### Чтобы полностью очистить список, используется метод clear():
-
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   cats.add(thomas);
-   cats.add(behemoth);
-   cats.add(philipp);
-   cats.add(pushok);
-
-   cats.clear();
-
-   System.out.println(cats.toString());
-}
-
-Вывод:
-
-[]
-
-Из списка было удалено все содержимое.
-
-Кстати, обрати внимание: в отличие от массивов, в ArrayList метод toString() переопределен и сразу выводит список в формате строки. В случае с массивами нам для этого приходилось использовать класс Arrays.
-
-### И раз уж вспомнили о Arrays: в Java можно легко “переключаться” между массивом и ArrayList, то есть преобразовывать одно к другому. В классе Arrays для этого есть метод Arrays.asList(). С его помощью мы получаем содержимое массива в виде списка и передаем его в конструктор нашего ArrayList:
-
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   Cat[] catsArray = {thomas, behemoth, philipp, pushok};
-
-   ArrayList<Cat> catsList = new ArrayList<>(Arrays.asList(catsArray));
-   System.out.println(catsList);
-}
-
-Вывод:
-
-[Cat{name='Томас'}, Cat{name='Бегемот'}, Cat{name='Филипп Маркович'}, Cat{name='Пушок'}]
-
-### Можно сделать и наоборот — получить массив из объекта ArrayList. Для этого используется метод toArray():
-
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   cats.add(thomas);
-   cats.add(behemoth);
-   cats.add(philipp);
-   cats.add(pushok);
-
-   Cat[] catsArray = cats.toArray(new Cat[0]);
-
-   System.out.println(Arrays.toString(catsArray));
-}
-
-### Обрати внимание: в метод toArray() мы передали пустой массив. Это не ошибка. Внутри класса ArrayList данный метод реализован таким образом, что передача пустого массива увеличивает его производительность. Пока просто запомни это на будущее (но передать какой-то конкретный размер тоже можно, будет работать).
-
-### Кстати про размер. Текущий размер списка можно узнать при помощи метода size():
-
-public static void main(String[] args) {
-
-   ArrayList<Cat> cats = new ArrayList<>();
-
-
-   Cat thomas = new Cat("Томас");
-   Cat behemoth = new Cat("Бегемот");
-   Cat philipp = new Cat("Филипп Маркович");
-   Cat pushok = new Cat("Пушок");
-
-   cats.add(thomas);
-   cats.add(behemoth);
-   cats.add(philipp);
-   cats.add(pushok);
-
-   System.out.println(cats.size());
-}
-
-Здесь важно понимать, что в отличии от свойства length массива, метод ArrayList.size() возвращает именно число элементов, а не изначальную вместимость, ведь ее мы при создании ArrayList не указываем.
-
+System.out.println("Массив: " + Arrays.toString(daysArray));
+Конвертация в массив может понадобится для ускорения некоторых операций, передачи массива в качестве параметра методам, которые требуют именно массив и другие причины.
