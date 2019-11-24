@@ -360,62 +360,62 @@ for (int itVar : array)
 Метод add() самый популярный и не требует особых объяснений. Только не забывайте, что существует перегруженная версия метода, позволяющая вставлять элемент в нужную позицию.
 
 
-cats.add(2, new Cat("Рыжик"));
+### cats.add(2, new Cat("Рыжик"));
 Следует быть осторожным, чтобы ненароком не вставить в несуществующую позицию. По возможности, избегайте операций вставки в середину коллекции. Ведь системе приходится заново пересчитывать индексы элементов.
 
 ## Методы ensureCapacity() и trimToSize()
 Если заранее известно, сколько элементов следует хранить, то перед заполнением массива вызовите метод ensureCapacity():
 
 
-mCatNames.ensureCapacity(100);
+### mCatNames.ensureCapacity(100);
 Первоначальную ёмкость можно задать и в конструкторе в качестве параметра.
 
 
-ArrayList<String> mCatNames = new ArrayList<>(100);
+### ArrayList<String> mCatNames = new ArrayList<>(100);
 Если вы уверены, что списочный массив будет иметь постоянный размер, то можете использовать метод trimToSize(). Это может способствовать рациональному использованию памяти.
 
 ## Метод indexOf()
 Предположим, мы внимательно следим за Рыжиком. Когда он был последним, то его легко было вычислить. Зная размер массива, мы вычитали единицу и получали к нему доступ. Но потом мы стали добавлять в массив других котов и уже не сможем понять, где теперь наш Рыжик. Но выход всегда есть. Существует метод indexOf(), который ищет подходящий элемент и выводит его индекс.
 
 
-int index = mCatNames.indexOf("Рыжик");
+### int index = mCatNames.indexOf("Рыжик");
 
-// выводим имя кота и его номер в массиве
-mInfoTextView.setText("Рыжик числится под номером " + index);
+### // выводим имя кота и его номер в массиве
+### mInfoTextView.setText("Рыжик числится под номером " + index);
 Не забываем, что отсчёт массива идёт с 0, если индекс равен 2, значит он является третим в массиве.
 
-Просмотр всех элементов через цикл
+## Просмотр всех элементов через цикл
 Чтобы вывести всех усатых-полосатых на чистую воду, используем цикл for:
 
 
-String catName = "";
-for (int i = 0; i < mCatNames.size(); i++) {
-    catName = catName + mCatNames.get(i) + " ";
-}
+### String catName = "";
+### for (int i = 0; i < mCatNames.size(); i++) {
+    ### catName = catName + mCatNames.get(i) + " ";
+### }
 
-mInfoTextView.setText("Все коты: " + catName);
+### mInfoTextView.setText("Все коты: " + catName);
 Или укороченная запись:
 
 
-String catName = "";
-for (String name : mCatNames) {
-    catName = catName + name + " ";
-}
+### String catName = "";
+### for (String name : mCatNames) {
+    ### catName = catName + name + " ";
+### }
 
-mInfoTextView.setText("Все коты: " + catName);
-Метод contains()
-Чтобы узнать, есть в массиве какой-либо элемент, можно воспользоваться методом contains(), который вернёт true или false:
+### mInfoTextView.setText("Все коты: " + catName);
+### Метод contains()
+## Чтобы узнать, есть в массиве какой-либо элемент, можно воспользоваться методом contains(), который вернёт true или false:
 
 
-mInfoTextView.setText(mCatNames.contains("Бобик") + "");
+### mInfoTextView.setText(mCatNames.contains("Бобик") + "");
 Понятно, что в нашем массиве никаких бобиков и барбосов быть не может, поэтому появится надпись false.
 
 ## Метод remove() - удаление элемента
 Для удаления элемента из массива используется метод remove(). Можно удалять по индексу или по объекту:
 
 
-mCatNames.remove(0); // удаляем по индексу
-mCatNames.remove("Васька"); // удаляем по объекту
+### mCatNames.remove(0); // удаляем по индексу
+### mCatNames.remove("Васька"); // удаляем по объекту
 Элементы, следующие после удалённого элемента, сдвигаются влево, а размер списочного массива уменьшается на единицу.
 
 ### Метод removeAll() удаляет сразу все элементы. Но лучше использовать метод clear().
@@ -424,56 +424,56 @@ mCatNames.remove("Васька"); // удаляем по объекту
 Раньше, если нужно было удалить элемент из списка по условию, приходилось проходить в цикле по всем элементам и сравнивать их с условием. В Java 8 появился новый метод removeIf(), позволяющий упростить код. Метод использует предикат - вы указываете условие, если оно выполняется, то происходит удаление элемента из списка.
 
 
-ArrayList<Integer> numList = new ArrayList<>();
+### ArrayList<Integer> numList = new ArrayList<>();
 
-numList.add(51);
-numList.add(14);
-numList.add(11);
-numList.add(12);
-numList.add(31);
-numList.add(21);
+### numList.add(51);
+### numList.add(14);
+### numList.add(11);
+### numList.add(12);
+### numList.add(31);
+### numList.add(21);
 
-System.out.println("Оригинал: " + numList.toString());
-// удаляем элементы, которые больше 10 и меньше 20
-numList.removeIf(i -> (i > 10 && i < 20));
+### System.out.println("Оригинал: " + numList.toString());
+### // удаляем элементы, которые больше 10 и меньше 20
+### numList.removeIf(i -> (i > 10 && i < 20));
 
-System.out.println("Новый список: " + numList.toString());
+### System.out.println("Новый список: " + numList.toString());
 
-// Оригинал: [51, 14, 11, 12, 31, 21]
-// Новый список: [51, 31, 21]
+### // Оригинал: [51, 14, 11, 12, 31, 21]
+### // Новый список: [51, 31, 21]
 ## Метод set() - замена элемента
 Чтобы заменить элемент в массиве, нужно использовать метод set() с указанием индекса и новым значением. Предположим, вы обнаружили, что у вас не кот Мурзик, а кошка Мурка. Нет проблем.
 
 
-mCatNames.add("Васька");
-mCatNames.add("Мурзик");
-mCatNames.add("Рыжик");
+### mCatNames.add("Васька");
+### mCatNames.add("Мурзик");
+### mCatNames.add("Рыжик");
 
-mCatNames.set(1, "Мурка");
+### mCatNames.set(1, "Мурка");
 
-mInfoTextView.setText(mCatNames.get(1) + "");
-Метод clear() - очистка массива
+### mInfoTextView.setText(mCatNames.get(1) + "");
+## Метод clear() - очистка массива
 Для очистки массива используется метод clear():
 
 
-mCatNames.clear();
+### mCatNames.clear();
 Метод работает гораздо быстрее похожего метода removeAll().
 
 ## Метод toArray() - конвертируем в обычный массив
 Также можно сконвертировать из нашего списка в обычный массив и выполнить другие операции. Читайте документацию.
 
 
-ArrayList<String> days = new ArrayList<>();
+### ArrayList<String> days = new ArrayList<>();
 
-days.add("Monday");
-days.add("Tuesday");
-days.add("Wednesday");
-days.add("Thursday");
-days.add("Friday");
-days.add("Saturday");
-days.add("Sunday");
+### days.add("Monday");
+### days.add("Tuesday");
+### days.add("Wednesday");
+### days.add("Thursday");
+### days.add("Friday");
+### days.add("Saturday");
+### days.add("Sunday");
 
-String[] daysArray = days.toArray(new String[days.size()]);
+### String[] daysArray = days.toArray(new String[days.size()]);
 
-System.out.println("Массив: " + Arrays.toString(daysArray));
+### System.out.println("Массив: " + Arrays.toString(daysArray));
 Конвертация в массив может понадобится для ускорения некоторых операций, передачи массива в качестве параметра методам, которые требуют именно массив и другие причины.
